@@ -1,0 +1,24 @@
+{
+  "config": {
+    "nomPiece": "Salon",
+    "ecran": 1,
+    "luminosite": 100,
+    "veilleMin": 5,
+    "capteur": 2,
+    "dhtPin": 22,
+    "ext": "1234",
+    "accueil": 1,
+    "meteoVille": "Lyon",
+    "meteoLat": "45.7485",
+    "meteoLon": "4.8467"
+  },
+  "tuiles": [
+    { "t": "inter", "cat": "lum", "nom": "Plafonnier", "ic": "ampoule", "on": "101", "off": "102", "etat": "103", "fav": true },
+    { "t": "inter", "cat": "lum", "nom": "Lampe Shelly", "ic": "ampoule",
+      "on": "mqtt:shelly1minig3-aabbccddeeff/command/switch:0|on",
+      "off": "mqtt:shelly1minig3-aabbccddeeff/command/switch:0|off",
+      "etat": "mqtt:shelly1minig3-aabbccddeeff/status/switch:0#output" },
+    { "t": "volet", "cat": "volet", "nom": "Volet", "on": "201", "stop": "202", "off": "203", "etat": "204" },
+    { "t": "chauffage", "cat": "chauf", "nom": "Radiateur", "bgw": "192.168.1.40", "bid": "200", "bvia": "http", "min": 7, "max": 28, "pas": 0.5 }
+  ]
+}

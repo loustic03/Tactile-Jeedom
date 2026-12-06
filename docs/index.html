@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tactile Jeedom - installation</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{--fond:#0f1115;--carte:#1b1f27;--carte2:#262b36;--texte:#e8eaee;--dim:#9aa3b2;--acc:#3d9bf5;--orange:#f5a623;--rouge:#e5534b}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 10px}
+.dim{color:var(--dim)}.version{display:inline-block;background:var(--carte2);border-radius:20px;padding:2px 12px;font-size:14px;margin-left:8px;vertical-align:middle}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.carte{background:var(--carte);border-radius:14px;padding:18px}
+.carte h3{margin:0 0 6px;font-size:17px}.carte p{margin:0 0 14px;color:var(--dim);font-size:14px}
+ol{padding-left:22px}li{margin:4px 0}
+.alerte{background:#3a2a12;border:1px solid var(--orange);border-radius:10px;padding:10px 14px;font-size:14px;margin:14px 0}
+a{color:var(--acc)}code{background:var(--carte2);border-radius:5px;padding:1px 6px;font-size:14px}
+esp-web-install-button button[slot=activate]{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer}
+esp-web-install-button.rouge button[slot=activate]{background:var(--carte2);border:1px solid var(--acc)}
+esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
+[slot=unsupported],[slot=not-allowed]{display:block;margin-top:8px;color:var(--orange);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--carte2)}
+</style>
+</head>
+<body>
+<main>
+<h1>Tactile Jeedom <span class="version" id="version">v…</span></h1>
+<div class="dim">Écran tactile mural ESP32, avec ou sans domotique (Jeedom, MQTT, Shelly).</div>
+
+<h2>Installer depuis le navigateur</h2>
+<ol>
+ <li>Branchez l'écran à l'ordinateur avec un câble USB <b>qui transmet les données</b>.</li>
+ <li>Cliquez sur un des boutons ci-dessous, puis choisissez le port de l'écran (souvent « CP210x » ou « CH340 »).</li>
+ <li>Si l'installation ne démarre pas, maintenez le bouton <b>BOOT</b> de la carte pendant le début de l'installation.</li>
+</ol>
+<div class="alerte">Fonctionne avec <b>Chrome</b> ou <b>Edge</b> sur ordinateur. Firefox et Safari ne savent pas accéder au port USB.</div>
+
+<div class="grille">
+ <div class="carte">
+  <h3>Première installation</h3>
+  <p>Écran neuf ou réinstallation complète : <b>efface tout</b> (réglages, équipements, calibration).</p>
+  <esp-web-install-button manifest="manifest_installation.json">
+   <button slot="activate">Installer</button>
+   <span slot="unsupported">Navigateur non compatible : utilisez Chrome ou Edge sur ordinateur.</span>
+   <span slot="not-allowed">Ouvrez cette page en https (GitHub Pages) pour accéder au port USB.</span>
+  </esp-web-install-button>
+ </div>
+ <div class="carte">
+  <h3>Mise à jour par USB</h3>
+  <p>Écran déjà en v3 : installe la nouvelle version <b>en gardant</b> réglages, équipements et calibration.</p>
+  <esp-web-install-button manifest="manifest_mise_a_jour.json" class="rouge">
+   <button slot="activate">Mettre à jour</button>
+   <span slot="unsupported">Navigateur non compatible : utilisez Chrome ou Edge sur ordinateur.</span>
+  </esp-web-install-button>
+ </div>
+</div>
+
+<h2>Ensuite, sur l'écran</h2>
+<ol>
+ <li>Écran à tactile résistif : touchez les 4 flèches pour la calibration (le JC2432W328 n'en a pas besoin).</li>
+ <li>Connectez le téléphone au Wi-Fi <b>Tactile-Config</b> (mot de passe <code>tactile123</code>), ou scannez le QR code affiché.</li>
+ <li>Ouvrez <code>http://192.168.4.1</code> : choisissez le mode (avec ou sans domotique), le Wi-Fi de la maison, puis Enregistrer.</li>
+ <li>L'écran redémarre sur votre réseau : son adresse s'affiche, avec un QR code (page Info).</li>
+</ol>
+
+<h2>Mises à jour suivantes, sans câble</h2>
+<p>Téléchargez le fichier <b>OTA</b> ci-dessous, puis sur la page web de l'écran : <b>Système → Mettre à jour…</b></p>
+
+<h2>Téléchargements</h2>
+<table>
+ <tr><th>Fichier</th><th>Usage</th></tr>
+ <tr><td><a id="lienOta" href="#">…_OTA.bin</a></td><td>Mise à jour depuis la page web de l'écran (Système → Mettre à jour…)</td></tr>
+ <tr><td><a id="lienInst" href="#">…_installation.bin</a></td><td>Flash USB avec un autre outil (esptool, ESP Flash Download Tool…), à l'adresse <code>0x0</code></td></tr>
+</table>
+
+<p class="dim" style="margin-top:30px">Documentation complète et écrans compatibles : <a href="https://github.com/loustic03/Tactile-Jeedom">github.com/loustic03/Tactile-Jeedom</a></p>
+</main>
+<script>
+fetch('manifest_installation.json').then(r=>r.json()).then(m=>{
+  document.getElementById('version').textContent='v'+m.version;
+  const b='firmware/Tactile_Jeedom_v'+m.version;
+  const o=document.getElementById('lienOta'),i=document.getElementById('lienInst');
+  o.href=b+'_OTA.bin';o.textContent='Tactile_Jeedom_v'+m.version+'_OTA.bin';
+  i.href=b+'_installation.bin';i.textContent='Tactile_Jeedom_v'+m.version+'_installation.bin';
+}).catch(()=>{});
+</script>
+</body>
+</html>
