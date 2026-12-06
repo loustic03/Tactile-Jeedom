@@ -122,9 +122,6 @@ Préfixe par défaut `tactile/<nom réseau>` :
 | `…/cmd` ← | envoyer `reveil` pour rallumer l'écran (détecteur de présence…) |
 | `tactile/annuaire/<nom réseau>` | annonce de l'écran (pièce, IP, version, température) |
 
-## Remerciements
-
-Pilotes multi-écrans adaptés de l'[afficheur du routeur F1ATB](https://github.com/loustic03/Afficheur-routeur). Météo : [Open-Meteo](https://open-meteo.com).
 
 ## Licence
 
