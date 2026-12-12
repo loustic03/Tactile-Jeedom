@@ -1,9 +1,9 @@
 {
   "name": "Tactile Jeedom",
-  "version": "3.12.0",
+  "version": "3.13.2",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
-    { "chipFamily": "ESP32", "parts": [ { "path": "firmware/Tactile_Jeedom_v3.12.0_installation.bin", "offset": 0 } ] }
+    { "chipFamily": "ESP32", "parts": [ { "path": "firmware/Tactile_Jeedom_v3.13.2_installation.bin", "offset": 0 } ] }
   ]
 }
