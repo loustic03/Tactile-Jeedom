@@ -1,5 +1,14 @@
 # Versions
 
+## 3.13.2
+- Variateur : réglages de luminosité correctement enregistrés ; Pré-remplir choisit l'état marche/arrêt binaire (« Statut ») et la luminosité séparément.
+
+## 3.13.1
+- Variateur : un appui sur la tuile ouvre directement la page de réglage (avec Allumer / Éteindre).
+
+## 3.13.0
+- Variateur de lumière : luminosité en % sur la tuile, page de réglage (barre, −5 / +5 %, 25 / 50 / 75 / 100 %), curseur sur la page web, Shelly Dimmer en MQTT.
+
 ## 3.12.0
 - Mode de la pièce (ex. invités) : appui sur l'ambiance → Activer / Désactiver, petit lit affiché quand il est actif, synchronisé avec Jeedom, publié en MQTT.
 
